@@ -21,6 +21,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 
@@ -58,7 +59,10 @@ bool BlobSequence::Write(Blob blob) {
   memcpy(data_ + offset_, &blob.size, sizeof(blob.size));
   offset_ += sizeof(blob.size);
   // Write data.
-  memcpy(data_ + offset_, blob.data, blob.size);
+  if (blob.data != nullptr) {
+      memcpy(data_ + offset_, blob.data, blob.size);
+  }
+
   offset_ += blob.size;
   if (offset_ + sizeof(blob.size) + sizeof(blob.tag) <= size_) {
     // Write zero tag/size to data_+offset_ but don't change the offset.
