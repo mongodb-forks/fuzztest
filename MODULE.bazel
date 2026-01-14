@@ -43,30 +43,6 @@ bazel_dep(
     name = "platforms",
     version = "1.0.0",
 )
-bazel_dep(
-    name = "flatbuffers",
-    # When updating, check if we still need to override the versions of
-    # rules_foreign_cc and aspect_bazel_lib below.
-    version = "25.12.19",
-)
-
-# Needed to override problematic versions of the modules transitively inherited
-# from flatbuffers. To check if this is still needed, comment out the overrides
-# and run:
-#
-#   bazel mod all_paths rules_foreign_cc aspect_bazel_lib
-#
-# Verify that the version of rules_foreign_cc in the output is at least 0.13.0,
-# and that the version of aspect_bazel_lib in the output is at least 2.19.1.
-single_version_override(
-    module_name = "rules_foreign_cc",
-    version = "0.15.1",
-)
-
-single_version_override(
-    module_name = "aspect_bazel_lib",
-    version = "2.22.5",
-)
 
 # GoogleTest is not a dev dependency, because it's needed when FuzzTest is used
 # with GoogleTest integration (e.g., googletest_adaptor). Note that the FuzzTest
