@@ -37,15 +37,15 @@ EOF
 cat <<EOF
 ### ASan (Address Sanitizer) build configuration.
 #
-# Use with: --config=asan
+# Use with: --config=fuzztest_asan
 
-build:asan --linkopt=-fsanitize=address
-build:asan --copt=-fsanitize=address
+build:fuzztest_asan --linkopt=-fsanitize=address
+build:fuzztest_asan --copt=-fsanitize=address
 
 # We rely on the following flag instead of the compiler provided
 # __has_feature(address_sanitizer) to know that we have an ASAN build even in
 # the uninstrumented runtime.
-build:asan --copt=-DADDRESS_SANITIZER
+build:fuzztest_asan --copt=-DADDRESS_SANITIZER
 
 EOF
 
@@ -56,7 +56,7 @@ cat <<EOF
 #
 # Note that this configuration includes the ASan configuration.
 
-build:fuzztest --config=asan
+build:fuzztest --config=fuzztest_asan
 build:fuzztest --config=fuzztest-common
 
 # Link statically.
@@ -92,7 +92,7 @@ cat <<EOF
 # Use this instead of --config=fuzztest when building test binaries to run with
 # Centipede. Eventually, this will be consolidated with --config=fuzztest.
 # Note that this configuration doesn't include the ASan configuration. If you
-# want to use both, you can use --config=fuzztest-experimental --config=asan.
+# want to use both, you can use --config=fuzztest-experimental --config=fuzztest_asan.
 
 build:fuzztest-experimental --config=fuzztest-common
 build:fuzztest-experimental --@com_google_fuzztest//fuzztest:centipede_integration
@@ -147,7 +147,7 @@ cat <<EOF
 #
 # Use with: --config=libfuzzer
 
-build:libfuzzer --config=asan
+build:libfuzzer --config=fuzztest_asan
 build:libfuzzer --config=fuzztest-common
 build:libfuzzer --copt=-DFUZZTEST_COMPATIBILITY_MODE
 build:libfuzzer --copt=-fsanitize=fuzzer-no-link
